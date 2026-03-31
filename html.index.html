@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Kenal Emosi</title>
+<style>
+body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #f5f3ff, #e9d5ff); text-align: center; padding: 20px; }
+.container { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 500px; margin: auto; }
+button { margin: 10px; padding: 10px 20px; border: none; border-radius: 10px; cursor: pointer; background: #a78bfa; color: white; }
+button:hover { background: #7c3aed; }
+.hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="container">
+<h2>🎮 Game Kenal Emosi</h2>
+<p id="question"></p>
+<div id="answers"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Seterusnya ➡️</button>
+</div>
+
+<script>
+const quiz = [
+{
+q: "😡 Apakah emosi ini?",
+a: ["Gembira", "Marah", "Takut"],
+correct: "Marah"
+},
+{
+q: "😢 Apakah emosi ini?",
+a: ["Sedih", "Malu", "Gembira"],
+correct: "Sedih"
+},
+{
+q: "😳 Apakah emosi ini?",
+a: ["Takut", "Malu", "Marah"],
+correct: "Malu"
+},
+{
+q: "😱 Apakah emosi ini?",
+a: ["Gembira", "Takut", "Sedih"],
+correct: "Takut"
+},
+{
+q: "😄 Apakah emosi ini?",
+a: ["Gembira", "Marah", "Sedih"],
+correct: "Gembira"
+}
+];
+
+let current = 0;
+
+function loadQuestion() {
+const q = quiz[current];
+document.getElementById("question").innerText = q.q;
+const answersDiv = document.getElementById("answers");
+answersDiv.innerHTML = "";
+q.a.forEach(ans => {
+const btn = document.createElement("button");
+btn.innerText = ans;
+btn.onclick = () => checkAnswer(ans);
+answersDiv.appendChild(btn);
+});
+}
+
+function checkAnswer(ans) {
+const result = document.getElementById("result");
+if(ans === quiz[current].correct) {
+result.innerText = "🌟 Bijak!";
+} else {
+result.innerText = "❌ Salah, mari cuba lagi!";
+}
+}
+
+function nextQuestion() {
+current++;
+document.getElementById("result").innerText = "";
+if(current < quiz.length) {
+loadQuestion();
+} else {
+alert("Tahniah! Anda sudah habis!");
+current = 0;
+loadQuestion();
+}
+}
+
+loadQuestion();
+</script>
+</body>
+</html>
